@@ -250,7 +250,7 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.trakt",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -271,7 +271,7 @@
             "type": "watch_sync_provider.v1",
             "id": "trakt",
             "display_name": "Trakt",
-            "description": "Two-way watch history, resume progress, favorites, watchlist, movie and show ratings, and dropped shows, plus live scrobbling, for Trakt accounts.",
+            "description": "Two-way watch history, resume progress, favorites, watchlist, movie and show ratings, and dropped shows, custom personal lists, and live scrobbling for Trakt accounts.",
             "watch_sync_provider": {
               "auth_methods": [
                 3
@@ -280,16 +280,6 @@
               "export_unwatched": true,
               "import_watched": true,
               "import_progress": true,
-              "import_favorites": true,
-              "export_favorites": true,
-              "remove_favorites": true,
-              "import_watchlist": true,
-              "export_watchlist": true,
-              "remove_watchlist": true,
-              "scrobble_playback": true,
-              "import_ratings": true,
-              "export_ratings": true,
-              "sync_dropped": true,
               "supported_media_types": [
                 1,
                 2,
@@ -300,16 +290,27 @@
                 "tmdb",
                 "tvdb"
               ],
-              "max_batch_size": 100
+              "max_batch_size": 100,
+              "import_favorites": true,
+              "export_favorites": true,
+              "remove_favorites": true,
+              "import_watchlist": true,
+              "export_watchlist": true,
+              "remove_watchlist": true,
+              "scrobble_playback": true,
+              "import_ratings": true,
+              "export_ratings": true,
+              "sync_dropped": true,
+              "provides_custom_lists": true
             }
           }
         ],
         "category": "Watch Providers",
-        "checksum": "bf3bb5100297ae03561980486fb8e93e6b001c33fa0a74f63232d00ddd0253f6",
+        "checksum": "84a46f5fe51d9dccd45bf06ac2085cd8f153e16400ac3df4ad5e4168e33f47c9",
         "presentation": {
           "display_name": "Trakt",
           "summary": "Sync Silo watch activity, lists, ratings, and dropped shows with Trakt.",
-          "description_markdown": "Imports watched movies and episodes, resume progress, favorites, the watchlist, movie and show ratings, and dropped shows from Trakt. Exports completed plays, unwatched titles, favorites, watchlist changes, ratings, and dropped shows, and forwards live playback start, pause, and stop events.",
+          "description_markdown": "Imports watched movies and episodes, resume progress, favorites, the watchlist, custom personal lists, movie and show ratings, and dropped shows from Trakt. Exports completed plays, unwatched titles, favorites, watchlist changes, ratings, and dropped shows, and sends live playback start and pause events. Terminal events honor Silo completion and reconcile history before acknowledging the play.",
           "setup_markdown": "Create an API app at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications) with the redirect URI `urn:ietf:wg:oauth:2.0:oob`, then enter its client ID and client secret below. Each Silo profile then connects its own Trakt account from its watch-provider settings by entering a code at trakt.tv/activate.",
           "homepage_url": "https://trakt.tv",
           "source_url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt",
@@ -323,19 +324,19 @@
       "repo_url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.4.1/trakt-0.4.1-darwin-arm64",
-          "checksum": "a25987dbc4d9d3ff26cb6f83ca3a587cc4a478656e83030417030cca89519584"
+          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.5.0/trakt-0.5.0-darwin-arm64",
+          "checksum": "c9faa08428ee578982630c0426186ec22dd5281656e35d5592eae22fdff0810c"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.4.1/trakt-0.4.1-linux-amd64",
-          "checksum": "bf3bb5100297ae03561980486fb8e93e6b001c33fa0a74f63232d00ddd0253f6"
+          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.5.0/trakt-0.5.0-linux-amd64",
+          "checksum": "84a46f5fe51d9dccd45bf06ac2085cd8f153e16400ac3df4ad5e4168e33f47c9"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.4.1/trakt-0.4.1-linux-arm64",
-          "checksum": "67a89edac67c7206c637261f960ef2c023be3eff8df54b121936f58de8ca2d45"
+          "url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.5.0/trakt-0.5.0-linux-arm64",
+          "checksum": "b76de2697db48a164846fd30cd8776f203c414b6d9f9e031d695c4d211076663"
         }
       },
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.4.1/checksums.txt"
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-watchprovider-trakt/releases/download/v0.5.0/checksums.txt"
     },
     {
       "manifest": {
