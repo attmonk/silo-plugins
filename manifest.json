@@ -167,8 +167,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.xtream",
-        "version": "0.10.0",
-        "checksum": "cb79db29c16a9d41cca648e0223bf10cdee1f5ec3975381e60ba1816c598df86",
+        "version": "0.10.1",
+        "checksum": "72481f56def12163c96ea5a6efd7e91baec3737bf9a4f9236dcc6f23b428845f",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -231,19 +231,19 @@
         }
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-xtream-library",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.0/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.1/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.0/xtream-0.10.0-darwin-arm64",
-          "checksum": "a3d1a836743afeaa217a23463bcaf1a4f58e0d5e508908ceee1233680e2df896"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.1/xtream-0.10.1-darwin-arm64",
+          "checksum": "c5195969dec645eee387e83c8aa4f2fd17b94f92d55688e4021fcfd598a7250c"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.0/xtream-0.10.0-linux-amd64",
-          "checksum": "cb79db29c16a9d41cca648e0223bf10cdee1f5ec3975381e60ba1816c598df86"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.1/xtream-0.10.1-linux-amd64",
+          "checksum": "72481f56def12163c96ea5a6efd7e91baec3737bf9a4f9236dcc6f23b428845f"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.0/xtream-0.10.0-linux-arm64",
-          "checksum": "28a912b7108eb1a31f8615a2de85e0f780c14f94b272928296603ff8b923ebf0"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.1/xtream-0.10.1-linux-arm64",
+          "checksum": "b423999fb09f6d6923ce75de8654cb4da7fa0660f1158e5ba1f9bd2d2be5c433"
         }
       }
     },
