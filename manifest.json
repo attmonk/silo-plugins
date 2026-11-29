@@ -3,8 +3,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.dispatcharr",
-        "version": "0.14.3",
-        "checksum": "295ccb7aa78682642b72a2ee3ac06fa8bc11efabe040a2060148ad1c168b8f92",
+        "version": "0.15.0",
+        "checksum": "fb70548e4087b18a45eb043db4d2a54507a6406994eb1e0b64bc82f8cd7b1d2e",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -25,19 +25,36 @@
             "type": "scheduled_task.v1",
             "id": "dispatcharr-sync",
             "display_name": "Dispatcharr catalog sync",
-            "description": "Syncs Live TV channels, guide, VOD, and series from the configured source."
+            "description": "Syncs Live TV channels, guide, VOD, and series from the configured source.",
+            "scheduled_task": {
+              "default_trigger": {
+                "type": "startup"
+              }
+            }
           },
           {
             "type": "scheduled_task.v1",
             "id": "dispatcharr-refresh-channels",
             "display_name": "Dispatcharr channel refresh",
-            "description": "Refreshes the Live TV channel lineup without rebuilding the full catalog."
+            "description": "Refreshes the Live TV channel lineup without rebuilding the full catalog.",
+            "scheduled_task": {
+              "default_trigger": {
+                "type": "interval",
+                "interval_ms": 86400000
+              }
+            }
           },
           {
             "type": "scheduled_task.v1",
             "id": "dispatcharr-refresh-epg",
             "display_name": "Dispatcharr guide refresh",
-            "description": "Refreshes guide/EPG data for the current Live TV lineup."
+            "description": "Refreshes guide/EPG data for the current Live TV lineup.",
+            "scheduled_task": {
+              "default_trigger": {
+                "type": "interval",
+                "interval_ms": 21600000
+              }
+            }
           },
           {
             "type": "http_routes.v1",
@@ -63,24 +80,24 @@
         "metadata": {
           "configuration_check": true,
           "display_name": "Dispatcharr for Silo",
-          "summary": "Live TV, guide, sports, and DVR plugin for Silo, backed by Dispatcharr.",
-          "jellyfin_api_integration": false
+          "jellyfin_api_integration": false,
+          "summary": "Live TV, guide, sports, and DVR plugin for Silo, backed by Dispatcharr."
         }
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.14.3/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.15.0/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.14.3/dispatcharr-0.14.3-darwin-arm64",
-          "checksum": "075980a84c42afe929d7a363ba242bf85444630e56232ce9ee285ff6e2be18bd"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.15.0/dispatcharr-0.15.0-darwin-arm64",
+          "checksum": "8b9c7dbb6ff1c18a1e30faa9afe397141b44c43b6e9bc9b9c28dcf4952bbf18b"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.14.3/dispatcharr-0.14.3-linux-amd64",
-          "checksum": "295ccb7aa78682642b72a2ee3ac06fa8bc11efabe040a2060148ad1c168b8f92"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.15.0/dispatcharr-0.15.0-linux-amd64",
+          "checksum": "fb70548e4087b18a45eb043db4d2a54507a6406994eb1e0b64bc82f8cd7b1d2e"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.14.3/dispatcharr-0.14.3-linux-arm64",
-          "checksum": "b9b8bd95aca3959445ede173c03408dbb844e4cec77210c9734741e80132aba9"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.15.0/dispatcharr-0.15.0-linux-arm64",
+          "checksum": "b035a4a19b53ce3e5579261cd0ad878458b8d6e17828bd66de2a3df3669eceff"
         }
       }
     },
