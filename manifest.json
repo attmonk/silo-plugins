@@ -146,8 +146,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.xtream",
-        "version": "0.9.3",
-        "checksum": "7256a40929d9e24008034efc2304211b1268d82236ce2fe2a4c007db3fa2cc4b",
+        "version": "0.9.4",
+        "checksum": "c9b59f401b8efd3bbfe89717d1a2fa74ef37c480d3711dcb06f79fdbe81a32b6",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -210,19 +210,19 @@
         }
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-xtream-library",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.3/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.4/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.3/xtream-0.9.3-darwin-arm64",
-          "checksum": "abbbfaa59c3a5850eef468e568f46e6d4e59c445a574e1cc7aa1f133ebf827f6"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.4/xtream-0.9.4-darwin-arm64",
+          "checksum": "04ab4c33a203497227dfb48ad1a729c79b1d53ad7074e3b09872ab192b1909dc"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.3/xtream-0.9.3-linux-amd64",
-          "checksum": "7256a40929d9e24008034efc2304211b1268d82236ce2fe2a4c007db3fa2cc4b"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.4/xtream-0.9.4-linux-amd64",
+          "checksum": "c9b59f401b8efd3bbfe89717d1a2fa74ef37c480d3711dcb06f79fdbe81a32b6"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.3/xtream-0.9.3-linux-arm64",
-          "checksum": "cf179796da8047ac8f5fe7e2a2e794b95418b74d7597f462f648365dbde8c271"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.4/xtream-0.9.4-linux-arm64",
+          "checksum": "8e48f3be03a9a36bc39bd1a27781ac54953b5ed52301726039094e3472101a9c"
         }
       }
     },
