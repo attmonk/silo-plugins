@@ -167,8 +167,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.xtream",
-        "version": "0.9.5",
-        "checksum": "5a9d5ba3c0d5d6ff551deb3d173791a559967a5109e0a50614dfd1abd76052ec",
+        "version": "0.9.6",
+        "checksum": "f6c4a1cf602d420e3be8edf814510b7faec4f460099eb348a59ec2764de95d92",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -231,19 +231,19 @@
         }
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-xtream-library",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.5/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.6/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.5/xtream-0.9.5-darwin-arm64",
-          "checksum": "ec05aec383ce99c4758ed93ebc035518fcb4b999868c1f37b9975a05fe283510"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.6/xtream-0.9.6-darwin-arm64",
+          "checksum": "5203e588ca79080cd8f86dce143e65b9850ff798f8e8c16660b106d264da6715"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.5/xtream-0.9.5-linux-amd64",
-          "checksum": "5a9d5ba3c0d5d6ff551deb3d173791a559967a5109e0a50614dfd1abd76052ec"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.6/xtream-0.9.6-linux-amd64",
+          "checksum": "f6c4a1cf602d420e3be8edf814510b7faec4f460099eb348a59ec2764de95d92"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.5/xtream-0.9.5-linux-arm64",
-          "checksum": "852381d92a4be85dbb4bd0c6f76f50dc406f3a637f64d4059e39fbd93ef291d3"
+          "url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.9.6/xtream-0.9.6-linux-arm64",
+          "checksum": "af5f03e7b3a2552d3cb11d98177fd6810edcc88169882314a9080d8e339fd88c"
         }
       }
     },
