@@ -11,6 +11,8 @@ Plugins release themselves. Every push to a plugin repo's `main` runs its **Rele
 
 Commit messages in these repos must be Conventional Commits; Release warns about any other message and does not count it. A commit that sets `manifest.json`'s version to an untagged value releases exactly that version (when it also carries a releasing commit), which is how to jump to `1.0.0`.
 
+The publisher validates the tagged source manifest with the SDK, including presentation completeness and the canonical repository URL, before changing the catalog. It normalizes enum and integer fields for the host's catalog reader.
+
 Everything runs as the `attmonk-ci` GitHub App:
 
 1. **Release** (`release-plugin.yml` in this repo) plans the version and notes, bumps `manifest.json`, runs the plugin's checks, commits `chore(release): <name> <version>`, makes an annotated tag `v<version>` holding the notes, and pushes both. The `chore(release)` commit releases nothing, so the push does not loop.

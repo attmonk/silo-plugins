@@ -107,6 +107,18 @@ jobs:
         with:
           node-version: 22
 
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: catalog/go.mod
+          cache-dependency-path: catalog/go.sum
+
+      - name: Validate the source manifest with the SDK
+        working-directory: catalog
+        env:
+          GOWORK: off
+          SOURCE_URL: https://github.com/${{ github.repository }}
+        run: go run ./cmd/validate-manifest --manifest ../plugin/manifest.json --source-url "$SOURCE_URL" --output "${RUNNER_TEMP}/plugin-manifest.json"
+
       - name: Download and check the release binaries
         shell: bash
         env:
@@ -167,7 +179,7 @@ jobs:
           git config user.email "$ATTMONK_CI_EMAIL"
           args=(--plugin-id "${PLUGIN_ID}" --repo "${REPO_NAME}" --version "${VERSION}"
             --asset-prefix "${PREFIX}" --checksums ../release/checksums.txt
-            --plugin-manifest ../plugin/manifest.json)
+            --plugin-manifest "${RUNNER_TEMP}/plugin-manifest.json")
           if [[ "${REPLACE_OLD}" == "true" ]]; then args+=(--replace-old); fi
           if [[ "${SYNC_MANIFEST}" == "true" ]]; then args+=(--sync-manifest); fi
           # Another plugin may push the catalog between our fetch and push; start over

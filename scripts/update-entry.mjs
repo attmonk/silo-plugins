@@ -72,7 +72,7 @@ if (!entry) {
   };
   index.plugins.push(entry);
 } else if (pluginManifest && args["sync-manifest"]) {
-  for (const key of ["silo_api_version", "supported_platforms", "capabilities", "presentation", "metadata", "category"]) {
+  for (const key of ["silo_api_version", "supported_platforms", "capabilities", "presentation", "metadata", "category", "stay_running"]) {
     if (pluginManifest[key] === undefined) delete entry.manifest[key];
     else entry.manifest[key] = pluginManifest[key];
   }

@@ -201,6 +201,8 @@ jobs:
         run: |
           set -euo pipefail
           # Edit only the version line so the rest of the file keeps its formatting.
+          # JavaScript template literals must reach Node without shell expansion.
+          # shellcheck disable=SC2016
           node -e '
             const fs = require("fs");
             const [current, next] = process.argv.slice(1);
