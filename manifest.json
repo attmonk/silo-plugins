@@ -341,7 +341,7 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.hdhomerun",
-        "version": "0.7.0",
+        "version": "0.7.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -378,7 +378,7 @@
           }
         ],
         "category": "Video/Live TV",
-        "checksum": "a1be41d2abe2d5822080a892157651e0f67d93e2b8046c188c4fd998be56452d",
+        "checksum": "1a46bc0c65cce67449d020bd25b310e9380c8306ac9f77979862022f38fd1721",
         "presentation": {
           "display_name": "HDHomeRun for Silo",
           "summary": "Live TV from physical and emulated HDHomeRun tuners.",
@@ -402,19 +402,19 @@
       "repo_url": "https://github.com/attmonk/attmonk-plugin-hdhomerun",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.0/hdhomerun-0.7.0-darwin-arm64",
-          "checksum": "8cad457b0bbb572bf8d5c2b8f39e0fc7ba7cfb08b346232b81d7d7c88d99d0ba"
+          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.1/hdhomerun-0.7.1-darwin-arm64",
+          "checksum": "7d1393aa3dda6a0b96575f3e96a8c401a6e84600fe3e12accd9a4ef0f82c115b"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.0/hdhomerun-0.7.0-linux-amd64",
-          "checksum": "a1be41d2abe2d5822080a892157651e0f67d93e2b8046c188c4fd998be56452d"
+          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.1/hdhomerun-0.7.1-linux-amd64",
+          "checksum": "1a46bc0c65cce67449d020bd25b310e9380c8306ac9f77979862022f38fd1721"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.0/hdhomerun-0.7.0-linux-arm64",
-          "checksum": "e73f42a4f5852007a15c15fab026aca16772cf2221b1ce8bad2b8290a74ec90f"
+          "url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.1/hdhomerun-0.7.1-linux-arm64",
+          "checksum": "05615857919d4155f5b11debef7962b63e08ee23797923d28995c928fdd09e45"
         }
       },
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.0/checksums.txt"
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-hdhomerun/releases/download/v0.7.1/checksums.txt"
     },
     {
       "manifest": {
