@@ -419,7 +419,7 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.romm",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -444,7 +444,7 @@
           }
         ],
         "category": "Games",
-        "checksum": "5cc913d80b6de700b9698d7ecb33e256de9ae64069c40129a07106f8c80093d3",
+        "checksum": "61477a2293e2026db39c5937b3bfe0779f28983a27270262395dace5ee94ee9b",
         "presentation": {
           "display_name": "RomM for Silo",
           "summary": "Your RomM collection, with browser play and personal saves.",
@@ -468,19 +468,19 @@
       "repo_url": "https://github.com/attmonk/attmonk-plugin-romm",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.0/romm-0.9.0-darwin-arm64",
-          "checksum": "73ae4d46f10f301d8880a940925f9fa3e9dff80aa93d04ec4d595230c7306918"
+          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.1/romm-0.9.1-darwin-arm64",
+          "checksum": "165e38ab6bda371ba158efb73dbe9265ac7a079c128560d3c64d107d0e148a99"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.0/romm-0.9.0-linux-amd64",
-          "checksum": "5cc913d80b6de700b9698d7ecb33e256de9ae64069c40129a07106f8c80093d3"
+          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.1/romm-0.9.1-linux-amd64",
+          "checksum": "61477a2293e2026db39c5937b3bfe0779f28983a27270262395dace5ee94ee9b"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.0/romm-0.9.0-linux-arm64",
-          "checksum": "583c0edb09bebc775187713dfb4e8a9ee0af24b26df1ee32db69895c6535923f"
+          "url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.1/romm-0.9.1-linux-arm64",
+          "checksum": "2528e0598a50285070e3d82614e8ddc5f87921188e3f8f2d64a8d99d00131268"
         }
       },
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.0/checksums.txt"
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.1/checksums.txt"
     }
   ]
 }
