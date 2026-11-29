@@ -87,8 +87,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.app-links",
-        "version": "0.2.1",
-        "checksum": "943f17f6525bc7e8d31ede2b4c4978d413f06453f23286c7ab2f164569502155",
+        "version": "0.2.2",
+        "checksum": "44ae9d99a72ccf690a50697773d058d4d0289129623449437a2b447440b22477",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -108,11 +108,10 @@
           {
             "type": "http_routes.v1",
             "id": "app-links-routes",
-            "display_name": "App Links",
-            "description": "Launcher for external services, opened in a new tab or inside Silo, with an admin page for managing links."
+            "display_name": "App Links Routes",
+            "description": "Serves external app links, embedded iframe shells, and the admin manager."
           }
         ],
-        "category": "Apps",
         "presentation": {
           "display_name": "App Links",
           "summary": "Adds an Apps page that launches the other services you run, in a new tab or inside Silo.",
@@ -123,23 +122,28 @@
           "support_url": "https://github.com/attmonk/attmonk-plugin-app-links/issues",
           "changelog_url": "https://github.com/attmonk/attmonk-plugin-app-links/releases",
           "publisher_name": "ATTMonk",
-          "publisher_url": "https://github.com/attmonk"
+          "publisher_url": "https://github.com/attmonk",
+          "license_spdx": "NOASSERTION"
+        },
+        "metadata": {
+          "display_name": "App Links",
+          "summary": "Adds a Silo Apps launcher with optional fullscreen iframe shells for external services."
         }
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-app-links",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.1/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.2/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.1/app-links-0.2.1-darwin-arm64",
-          "checksum": "39445e4c2168e6f6ff4ddb5d2b87716c99fe8c3c60e4fb7a1511204d9c869c03"
+          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.2/app-links-0.2.2-darwin-arm64",
+          "checksum": "bd1aece8072a4c75768b092e92ef876e33fed27d18adfdb85383ef6c07878b07"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.1/app-links-0.2.1-linux-amd64",
-          "checksum": "943f17f6525bc7e8d31ede2b4c4978d413f06453f23286c7ab2f164569502155"
+          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.2/app-links-0.2.2-linux-amd64",
+          "checksum": "44ae9d99a72ccf690a50697773d058d4d0289129623449437a2b447440b22477"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.1/app-links-0.2.1-linux-arm64",
-          "checksum": "b5ca2e1d3701ab7f1929a46c4110ad9f1759b3989188b199ca598ba36ac9b755"
+          "url": "https://github.com/attmonk/attmonk-plugin-app-links/releases/download/v0.2.2/app-links-0.2.2-linux-arm64",
+          "checksum": "9df7913b70345320f51b2c19c3bbb33075245a69e5b838056116a8c4d7670659"
         }
       }
     },
