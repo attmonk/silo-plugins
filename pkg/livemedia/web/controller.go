@@ -38,14 +38,36 @@ type Config struct {
 	RewindAllowed func() bool
 	RewindOptions func() rewind.Config
 	RewindManager *rewind.ViewerManager
+	// FileLeaseTTL is how long a file-mode session survives without a request or
+	// heartbeat. Default transcode.DefaultFileLeaseTTL.
+	FileLeaseTTL time.Duration
+	// FileAllowed opts a plugin into file mode and says which inputs may use it.
+	// Nil refuses file mode, so plugins written for live playback never hand a
+	// live channel a long file lease. Resolve can read the mode with Mode(ctx).
+	FileAllowed func(channel string) bool
 }
 type record struct {
 	rewinding               bool
 	owner, mode, id, buffer string
 	reservation             string
 	input                   Input
-	seen                    time.Time
+	// seen is renewed by Handle calls (start, status, relay URL), not by bytes flowing through
+	// the loopback relay. A file stream whose page misses every heartbeat for the whole lease
+	// is swept even while bytes still flow; the player's status poll keeps it renewed.
+	seen time.Time
+	ttl  time.Duration // zero uses the live lease
 }
+
+const liveLease = 75 * time.Second
+
+// lease is how long the record survives without being touched.
+func (r *record) lease() time.Duration {
+	if r.ttl > 0 {
+		return r.ttl
+	}
+	return liveLease
+}
+
 type Controller struct {
 	config     Config
 	gpu, relay *transcode.Manager
@@ -77,7 +99,7 @@ func New(config Config) *Controller {
 				c.mu.Lock()
 				var stale []*record
 				for id, r := range c.records {
-					if time.Since(r.seen) > 75*time.Second {
+					if time.Since(r.seen) > r.lease() {
 						stale = append(stale, r)
 						delete(c.records, id)
 					}
@@ -146,7 +168,7 @@ func (c *Controller) find(id, owner string) *record {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	r := c.records[id]
-	if r == nil || r.owner != owner || time.Since(r.seen) > 75*time.Second {
+	if r == nil || r.owner != owner || time.Since(r.seen) > r.lease() {
 		return nil
 	}
 	r.seen = time.Now()
@@ -154,7 +176,7 @@ func (c *Controller) find(id, owner string) *record {
 }
 func (c *Controller) release(r *record) {
 	switch r.mode {
-	case "direct":
+	case "direct", "file":
 		c.relay.Stop(r.id, r.owner)
 	case "rewind":
 		c.rewind.Release(r.id, r.owner)
@@ -190,8 +212,14 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 		if p.Mode == "" {
 			p.Mode = "direct"
 		}
-		if p.Mode != "direct" && p.Mode != "compatible" && p.Mode != "rewind" {
+		if p.Mode != "direct" && p.Mode != "compatible" && p.Mode != "rewind" && p.Mode != "file" {
 			return failure(400, "Unknown playback mode.")
+		}
+		if p.Mode == "file" && p.Rewind {
+			return failure(400, "Live Rewind does not apply to files.")
+		}
+		if p.Mode == "file" && (c.config.FileAllowed == nil || !c.config.FileAllowed(p.Channel)) {
+			return failure(409, "This item can't be played as a file.")
 		}
 		if (p.Mode == "rewind" || p.Rewind) && (!c.rewindConfig().Enabled || c.config.RewindAllowed != nil && !c.config.RewindAllowed()) {
 			return failure(409, "Live Rewind is unavailable for this source.")
@@ -201,7 +229,8 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 			return failure(503, "Playback is unavailable.")
 		}
 		inputID := "media-" + hex.EncodeToString(token)
-		input, err := c.config.Resolve(context.WithValue(ctx, reservationKey{}, p.Reservation), p.Channel, owner, inputID)
+		resolveCtx := context.WithValue(context.WithValue(ctx, reservationKey{}, p.Reservation), modeKey{}, p.Mode)
+		input, err := c.config.Resolve(resolveCtx, p.Channel, owner, inputID)
 		if err != nil {
 			return failure(409, "No available source could start this channel.")
 		}
@@ -221,6 +250,15 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 		case "direct":
 			var session transcode.Status
 			session, err = c.relay.StartRelay(owner, p.Channel, input.URL, input.Client, transcode.RelayOptions{OnStop: input.Release, Fallback: input.Fallback})
+			rec.id = session.ID
+			state = session.State
+			media = c.config.Prefix + "/relay/media?session_id=" + rec.id + "&resource=input"
+		case "file":
+			// A seekable file relay: same loopback route as direct, but the session
+			// outlives any one request and keeps a long lease for paused playback.
+			var session transcode.Status
+			rec.ttl = c.fileLease()
+			session, err = c.relay.StartFile(owner, p.Channel, input.URL, input.Client, transcode.FileOptions{OnStop: input.Release, LeaseTTL: rec.ttl, ContentType: transcode.FileContentType(input.Container)})
 			rec.id = session.ID
 			state = session.State
 			media = c.config.Prefix + "/relay/media?session_id=" + rec.id + "&resource=input"
@@ -268,7 +306,7 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 			c.mu.Lock()
 			var all []*record
 			for id, record := range c.records {
-				if record.mode != "direct" {
+				if record.mode != "direct" && record.mode != "file" {
 					all = append(all, record)
 					delete(c.records, id)
 				}
@@ -327,7 +365,7 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 			return jsonResponse(200, status)
 		}
 		manager := c.gpu
-		if rec.mode == "direct" {
+		if rec.mode == "direct" || rec.mode == "file" {
 			manager = c.relay
 		}
 		status, err := manager.Status(id, owner)
@@ -336,10 +374,10 @@ func (c *Controller) Handle(ctx context.Context, r *pluginv1.HandleHTTPRequest) 
 		}
 		return jsonResponse(200, status)
 	}
-	if r.GetMethod() != "GET" {
+	if r.GetMethod() != "GET" && !(r.GetMethod() == "HEAD" && rec.mode == "file") {
 		return failure(405, "Method not allowed")
 	}
-	if path == "/relay/media" && rec.mode == "direct" {
+	if path == "/relay/media" && (rec.mode == "direct" || rec.mode == "file") {
 		target, err := c.relay.RelayURL(id, owner, query(r, "resource"))
 		if err != nil {
 			return failure(404, "Media not found.")
@@ -396,6 +434,15 @@ func mediaResponse(data []byte, playlist bool) *pluginv1.HandleHTTPResponse {
 
 type reservationKey struct{}
 
+type modeKey struct{}
+
+// Mode returns the playback mode a start request asked for ("direct", "compatible", "rewind" or
+// "file"), so Resolve can resolve a file differently from a live channel.
+func Mode(ctx context.Context) string {
+	value, _ := ctx.Value(modeKey{}).(string)
+	return value
+}
+
 func Reservation(ctx context.Context) string {
 	value, _ := ctx.Value(reservationKey{}).(string)
 	return value
@@ -416,6 +463,13 @@ func (c *Controller) StopReservation(owner, id string) {
 	for _, r := range all {
 		c.release(r)
 	}
+}
+
+func (c *Controller) fileLease() time.Duration {
+	if c.config.FileLeaseTTL > 0 {
+		return c.config.FileLeaseTTL
+	}
+	return transcode.DefaultFileLeaseTTL
 }
 
 func (c *Controller) rewindConfig() rewind.Config {

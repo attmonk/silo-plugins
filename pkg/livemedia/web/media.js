@@ -4,7 +4,7 @@ window.SiloLiveMedia = class {
   async request(path, method, body) {
     const response = await (this.options.fetch || fetch)(this.options.base + path, {method: method || 'GET', credentials: 'include', headers: {...this.options.headers(), ...(body ? {'Content-Type':'application/json'} : {})}, body:body ? JSON.stringify(body) : undefined});
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Playback is temporarily unavailable.');
+    if (!response.ok) {const error=new Error(data.error || 'Playback is temporarily unavailable.');error.status=response.status;throw error;}
     return data;
   }
   clearDecoder() {
@@ -60,6 +60,34 @@ window.SiloLiveMedia = class {
     } catch(error) {
       if(!active())return;
       if(mode==='rewind'){this.play(channel,'compatible',true);return}
+      this.fail(error);
+    }
+  }
+  /* Movie and episode files: the relay path is a seekable byte stream, so the
+     browser plays it natively. No hls.js or mpegts, and no live-conversion retry.
+     The 20s status poll is the lease heartbeat and keeps running while paused;
+     one failed poll (a network blip) never ends a movie, only the server
+     reporting expired sign-in (401), the session gone (404) or its reservation expired (409) does. */
+  async playFile(item) {
+    const stopping=this.stop();const generation=this.generation;await stopping;if(generation!==this.generation)return;
+    this.channel=item;this.mode='file';this.rewind=false;
+    const active=()=>generation===this.generation;
+    const status=message=>{if(active())this.options.onStatus?.(message)};
+    try {
+      status('Opening…');
+      const session=await this.request('/api/media/start','POST',{channelId:item,mode:'file',rewind:false,reservationId:this.options.reservationId||""});
+      if(!active()){this.request('/api/media/stop','POST',{sessionId:session.sessionId}).catch(()=>{});return}
+      this.session=session.sessionId;
+      this.timer=setInterval(()=>this.request('/api/media/status?session_id='+encodeURIComponent(session.sessionId)).catch(error=>{if(active()&&(error.status===401||error.status===404||error.status===409))this.fail(error)}),20000);
+      const video=this.options.video;
+      video.onerror=()=>{if(video.error&&active())this.fail(new Error('This video could not play. Try another source or try again.'))};
+      video.onplaying=()=>status('');
+      video.onended=()=>{if(active()){this.stop();this.options.onStatus?.('Playback ended.')}};
+      video.src=this.options.root+session.path;
+      video.play().catch(()=>status('Press Play to start.'));
+      this.options.onAttached?.(this);
+    } catch(error) {
+      if(!active())return;
       this.fail(error);
     }
   }

@@ -19,12 +19,24 @@ var uriAssignment = regexp.MustCompile(`(?i)URI\s*=`)
 
 func (m *Manager) serveSource(w http.ResponseWriter, r *http.Request) {
 	parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
-	if r.Method != http.MethodGet || len(parts) != 2 {
+	if len(parts) != 2 {
 		http.NotFound(w, r)
 		return
 	}
 	m.mu.Lock()
 	s := m.sessions[parts[0]]
+	file := s != nil && s.file
+	m.mu.Unlock()
+	if file {
+		m.serveFile(w, r, s, parts[1])
+		return
+	}
+	if r.Method != http.MethodGet {
+		http.NotFound(w, r)
+		return
+	}
+	m.mu.Lock()
+	s = m.sessions[parts[0]]
 	var raw string
 	var client *http.Client
 	if s != nil && parts[1] == "input" && s.rootActive {

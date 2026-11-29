@@ -53,6 +53,10 @@ type session struct {
 	releaseOnce             sync.Once
 	fallback                func(context.Context) (string, *http.Client, error)
 	relay                   bool
+	file                    bool          // seekable file relay: see StartFile
+	ttl                     time.Duration // per-session lease; zero uses Config.LeaseTTL
+	slots                   chan struct{} // file relay: bounds concurrent upstream requests
+	contentType             string        // file relay: allow-listed fallback Content-Type
 	encoder                 string
 	id, owner, channel, dir string
 	client                  *http.Client
@@ -162,7 +166,7 @@ func (m *Manager) StartWithOptions(owner, channel, source string, client *http.C
 		return Status{}, err
 	}
 	for id, s := range m.sessions {
-		if time.Since(s.lastSeen) > m.config.LeaseTTL {
+		if m.expiredLocked(s) {
 			m.removeLocked(id)
 			continue
 		}
@@ -265,7 +269,7 @@ func (m *Manager) Status(id, owner string) (Status, error) {
 	if s == nil || s.owner != owner {
 		return Status{}, ErrSession
 	}
-	if time.Since(s.lastSeen) > m.config.LeaseTTL {
+	if m.expiredLocked(s) {
 		m.removeLocked(id)
 		return Status{}, ErrSession
 	}
@@ -322,7 +326,7 @@ func (m *Manager) Media(id, owner, name string) ([]byte, error) {
 	}
 	m.mu.Lock()
 	s := m.sessions[id]
-	if s == nil || s.owner != owner || time.Since(s.lastSeen) > m.config.LeaseTTL {
+	if s == nil || s.owner != owner || m.expiredLocked(s) {
 		m.mu.Unlock()
 		return nil, ErrSession
 	}
@@ -357,7 +361,7 @@ func (m *Manager) reap() {
 					s.failure = "Playback stopped because the server cache is low on disk space."
 					s.cancel()
 				}
-				if time.Since(s.lastSeen) > m.config.LeaseTTL {
+				if m.expiredLocked(s) {
 					m.removeLocked(id)
 				}
 			}
@@ -416,12 +420,23 @@ func (m *Manager) StartRelay(owner, channel, source string, client *http.Client,
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	return m.startRelayLocked(owner, channel, source, client, func(s *session) {
+		if len(options) > 0 {
+			s.release = options[0].OnStop
+			s.fallback = options[0].Fallback
+		}
+	})
+}
+
+// startRelayLocked admits one relay-kind session (live or file) under the same
+// MaxSessions and MaxPerViewer limits, then lets configure set its kind.
+func (m *Manager) startRelayLocked(owner, channel, source string, client *http.Client, configure func(*session)) (Status, error) {
 	if err := m.initializeLocked(false); err != nil {
 		return Status{}, err
 	}
 	count := 0
 	for id, s := range m.sessions {
-		if time.Since(s.lastSeen) > m.config.LeaseTTL {
+		if m.expiredLocked(s) {
 			m.removeLocked(id)
 			continue
 		}
@@ -443,20 +458,76 @@ func (m *Manager) StartRelay(owner, channel, source string, client *http.Client,
 	id := hex.EncodeToString(token)
 	ctx, cancel := context.WithCancel(context.Background())
 	s := &session{id: id, owner: owner, channel: channel, client: client, ctx: ctx, cancel: cancel, lastSeen: time.Now(), started: time.Now(), state: "ready", relay: true, encoder: "copy", resources: map[string]string{"input": source}, resourceSeen: map[string]time.Time{}, done: make(chan struct{})}
-	if len(options) > 0 {
-		s.release = options[0].OnStop
-		s.fallback = options[0].Fallback
-	}
+	configure(s)
 	m.sessions[id] = s
 	go func() { <-ctx.Done(); close(s.done) }()
 	return status(s), nil
+}
+
+// DefaultFileLeaseTTL keeps a paused movie alive far longer than a live
+// session, which only needs to outlast a missed heartbeat.
+const DefaultFileLeaseTTL = 10 * time.Minute
+
+const defaultFileConcurrency = 4
+
+// FileOptions configures a seekable file relay. Zero values use the defaults.
+type FileOptions struct {
+	// OnStop runs exactly once when the session ends by Stop, lease expiry or Close.
+	OnStop func()
+	// LeaseTTL is how long the session survives without a request, Status call or
+	// flowing bytes. Default DefaultFileLeaseTTL.
+	LeaseTTL time.Duration
+	// MaxConcurrent bounds upstream requests in flight for this session. Default 4.
+	MaxConcurrent int
+	// ContentType replaces an upstream type outside the video allow-list. It is
+	// checked against the same allow-list; see FileContentType.
+	ContentType string
+}
+
+// StartFile starts a seekable relay for a movie or episode file. Unlike
+// StartRelay, the session outlives any single request: browsers seek with
+// overlapping Range requests and abandon streams mid-body, so neither ends it.
+// It ends on Stop or when its lease lapses. The caller supplies the resolved
+// URL and its guarded client; only the loopback ticket from RelayURL leaves the
+// manager. Sessions count against MaxSessions and MaxPerViewer like live relays.
+func (m *Manager) StartFile(owner, channel, source string, client *http.Client, options ...FileOptions) (Status, error) {
+	if owner == "" || channel == "" || client == nil {
+		return Status{}, ErrSession
+	}
+	var o FileOptions
+	if len(options) > 0 {
+		o = options[0]
+	}
+	if o.LeaseTTL <= 0 {
+		o.LeaseTTL = DefaultFileLeaseTTL
+	}
+	if o.MaxConcurrent <= 0 {
+		o.MaxConcurrent = defaultFileConcurrency
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.startRelayLocked(owner, channel, source, client, func(s *session) {
+		s.file, s.ttl, s.release = true, o.LeaseTTL, o.OnStop
+		s.slots = make(chan struct{}, o.MaxConcurrent)
+		s.contentType = allowedFileType(o.ContentType)
+	})
+}
+
+// expiredLocked reports whether the session's lease has lapsed. File sessions
+// carry their own TTL; every other session uses Config.LeaseTTL.
+func (m *Manager) expiredLocked(s *session) bool {
+	ttl := m.config.LeaseTTL
+	if s.ttl > 0 {
+		ttl = s.ttl
+	}
+	return time.Since(s.lastSeen) > ttl
 }
 
 func (m *Manager) RelayURL(id, owner, resource string) (string, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	s := m.sessions[id]
-	if s == nil || s.owner != owner || !s.relay || time.Since(s.lastSeen) > m.config.LeaseTTL {
+	if s == nil || s.owner != owner || !s.relay || m.expiredLocked(s) {
 		return "", ErrSession
 	}
 	if _, ok := s.resources[resource]; !ok {
