@@ -3,8 +3,8 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.dispatcharr",
-        "version": "0.17.0",
-        "checksum": "8da80558680622c5df95ba6c368365c6c5d1a0a98d76c0a668c6ce4d89156024",
+        "version": "0.18.1",
+        "checksum": "36409d2f2f27c894dc24cf99c605d2fc11391120da940d081bf5684d7c4686f8",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -82,22 +82,23 @@
           "display_name": "Dispatcharr for Silo",
           "jellyfin_api_integration": false,
           "summary": "Live TV, guide, sports, and DVR plugin for Silo, backed by Dispatcharr."
-        }
+        },
+        "stay_running": true
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr",
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.17.0/checksums.txt",
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.18.1/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.17.0/dispatcharr-0.17.0-darwin-arm64",
-          "checksum": "3e46785ac44c4114bb23b4b322aaa7e00b04179e6951f675d228641d823bc292"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.18.1/dispatcharr-0.18.1-darwin-arm64",
+          "checksum": "b8320de045bf355ce29708382604db53aeefad9fe704f2c88c1fd996fd5079ee"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.17.0/dispatcharr-0.17.0-linux-amd64",
-          "checksum": "8da80558680622c5df95ba6c368365c6c5d1a0a98d76c0a668c6ce4d89156024"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.18.1/dispatcharr-0.18.1-linux-amd64",
+          "checksum": "36409d2f2f27c894dc24cf99c605d2fc11391120da940d081bf5684d7c4686f8"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.17.0/dispatcharr-0.17.0-linux-arm64",
-          "checksum": "847305e99c994509c87ea1505e28265069918c5968fd14db3c4088828a730664"
+          "url": "https://github.com/attmonk/attmonk-plugin-dispatcharr/releases/download/v0.18.1/dispatcharr-0.18.1-linux-arm64",
+          "checksum": "c38eee11e0cb0d53c835ffd7380ff666d828f2fd97ed840897cbdbc6ec0014e8"
         }
       }
     },
