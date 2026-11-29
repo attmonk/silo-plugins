@@ -1,19 +1,7 @@
 #!/usr/bin/env node
-// Point one catalog entry at a published plugin release.
-//
-//   node scripts/update-entry.mjs --plugin-id silo.attmonk.xtream \
-//     --repo silo-plugin-xtream-library --version 0.2.72 \
-//     --asset-prefix xtream-0.2.72- --checksums /tmp/xc/checksums.txt [--replace-old]
-//
-// Only the version, checksums and download URLs change. The catalog keeps its own
-// presentation text (enforced by validate-catalog.mjs), so nothing is copied from
-// the plugin's manifest. --replace-old drops older checksums.txt lines for the
-// same asset family; leave it off to keep history (as for xtream-*).
-//
-// --plugin-manifest <path> names the plugin's manifest.json. With it, a plugin the
-// catalog does not list yet gets a new entry built from that manifest (its
-// presentation left out), and --sync-manifest also copies the platforms,
-// capabilities, presentation and metadata into an existing entry (Dispatcharr).
+// Update release URLs and checksums. --plugin-manifest bootstraps new entries;
+// --sync-manifest refreshes existing runtime metadata. Display text must satisfy
+// the catalog's own naming policy. --replace-old removes older family checksums.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 

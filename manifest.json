@@ -190,25 +190,25 @@
             "type": "scheduled_task.v1",
             "id": "xtream-sync",
             "display_name": "Xtream for Silo",
-            "description": "Xtream Codes-first Live TV app with guide, VOD, series, provider Catch-up, and multiview."
+            "description": "Xtream-first IPTV app with Live TV, guide, VOD catalog, and series catalog routes."
           },
           {
             "type": "scheduled_task.v1",
             "id": "xtream-refresh-channels",
             "display_name": "Xtream channel refresh",
-            "description": "Refresh the configured Xtream Codes or M3U channel catalog."
+            "description": "Refreshes source channel and group metadata."
           },
           {
             "type": "scheduled_task.v1",
             "id": "xtream-refresh-epg",
             "display_name": "Xtream guide refresh",
-            "description": "Refresh guide data from the configured source."
+            "description": "Purges stale guide data and refreshes source EPG programs."
           },
           {
             "type": "http_routes.v1",
-            "id": "xtream-routes",
-            "display_name": "Live TV",
-            "description": "Browse and play configured Live TV sources."
+            "id": "dispatcharr-routes",
+            "display_name": "Xtream for Silo",
+            "description": "Serves the Dispatcharr IPTV app, API, and playback routes."
           }
         ],
         "category": "Video/Live TV",
@@ -227,9 +227,10 @@
         },
         "metadata": {
           "display_name": "Xtream for Silo",
-          "summary": "Silo-hosted Xtream-first IPTV app with Live TV, guide, VOD, and series routes.",
-          "jellyfin_api_integration": false
-        }
+          "jellyfin_api_integration": false,
+          "summary": "Silo-hosted Xtream-first IPTV app with Live TV, guide, VOD, and series routes."
+        },
+        "stay_running": true
       },
       "repo_url": "https://github.com/attmonk/attmonk-plugin-xtream-library",
       "checksums_url": "https://github.com/attmonk/attmonk-plugin-xtream-library/releases/download/v0.10.1/checksums.txt",
