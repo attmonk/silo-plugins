@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	sharedhttp "github.com/attmonk/silo-plugins/pkg/livemedia/httpclient"
 )
 
 // fileSlotWait is how long a request queues for one of the session's upstream
@@ -148,8 +150,11 @@ func (m *Manager) serveFile(w http.ResponseWriter, r *http.Request, s *session, 
 	}
 	defer response.Body.Close()
 	headerDeadline.Stop()
-	if response.StatusCode == http.StatusNotFound || response.StatusCode == http.StatusGone {
-		http.Error(w, "source not found", http.StatusNotFound)
+	if status, headers := sharedhttp.MediaFailure(response); status != 0 {
+		for name, values := range headers {
+			w.Header()[name] = values
+		}
+		http.Error(w, "source unavailable", status)
 		return
 	}
 	if encoding := strings.ToLower(strings.TrimSpace(response.Header.Get("Content-Encoding"))); encoding != "" && encoding != "identity" {

@@ -363,23 +363,55 @@ func TestFileRelayUsesTheRestrictedClientAndNeverReportsSourceDetails(t *testing
 
 func TestFileRelayRejectsEncodedAndFailingUpstreams(t *testing.T) {
 	source := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Set-Cookie", "token=private")
+		w.Header().Set("Location", "https://private.invalid/")
 		switch r.URL.Path {
 		case "/gzip":
 			w.Header().Set("Content-Encoding", "gzip")
 			io.WriteString(w, "x")
 		case "/missing":
 			http.Error(w, "missing", 404)
+		case "/range", "/bad-range":
+			value := "bytes */20"
+			if r.URL.Path == "/bad-range" {
+				value = "bytes */18446744073709551616"
+			}
+			w.Header().Set("Content-Range", value)
+			http.Error(w, "private range details", 416)
+		case "/busy", "/date-busy", "/bad-retry":
+			value := "4"
+			if r.URL.Path == "/date-busy" {
+				value = "Wed, 21 Oct 2037 07:28:00 GMT"
+			} else if r.URL.Path == "/bad-retry" {
+				value = "private"
+			}
+			w.Header().Set("Retry-After", value)
+			http.Error(w, "private retry details", 429)
+		case "/unavailable":
+			w.Header().Set("Retry-After", "5")
+			http.Error(w, "private outage details", 503)
 		default:
 			http.Error(w, "boom "+r.URL.RawQuery, 500)
 		}
 	}))
 	defer source.Close()
 	m := fileManager(t, Config{})
-	for path, want := range map[string]int{"/gzip": 502, "/missing": 404, "/error?token=private": 502} {
-		session, target := startFile(t, m, "viewer", source.URL+path, FileOptions{})
+	for _, tc := range []struct {
+		path, contentRange, retry string
+		status                    int
+	}{
+		{path: "/gzip", status: 502}, {path: "/missing", status: 404}, {path: "/error?token=private", status: 502},
+		{path: "/range", status: 416, contentRange: "bytes */20"}, {path: "/bad-range", status: 416},
+		{path: "/busy", status: 429, retry: "4"}, {path: "/date-busy", status: 429, retry: "Wed, 21 Oct 2037 07:28:00 GMT"},
+		{path: "/bad-retry", status: 429}, {path: "/unavailable", status: 503, retry: "5"},
+	} {
+		session, target := startFile(t, m, "viewer", source.URL+tc.path, FileOptions{})
 		response, body := do(t, "GET", target, "")
-		if response.StatusCode != want || strings.Contains(string(body), "private") {
-			t.Fatalf("%s: %d %q", path, response.StatusCode, body)
+		if response.StatusCode != tc.status || strings.Contains(string(body), "private") {
+			t.Errorf("%s: %d %q", tc.path, response.StatusCode, body)
+		}
+		if response.Header.Get("Content-Range") != tc.contentRange || response.Header.Get("Retry-After") != tc.retry || response.Header.Get("Set-Cookie") != "" || response.Header.Get("Location") != "" {
+			t.Errorf("%s: unsafe or missing headers: %v", tc.path, response.Header)
 		}
 		m.Stop(session.ID, "viewer")
 	}

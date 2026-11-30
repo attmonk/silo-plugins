@@ -51,6 +51,9 @@ for 60 seconds is ended so a stalled provider can't hold a slot.
 - `GET` and `HEAD` are served; `HEAD` is allowed on `/relay/media` for file
   sessions only. At most four upstream requests run at once per session
   (`FileOptions.MaxConcurrent`); extra requests wait briefly, then get 429.
+- Upstream 416, 429 and 503 remain visible, with validated `Content-Range` or
+  `Retry-After` hints. Missing files return 404; other failures return 502.
+  Provider error bodies and unrelated headers are never forwarded.
 - File sessions count against the same `MaxSessions` and `MaxPerViewer` limits as
   live relays, and the admin cache clear does not end them.
 - Browser: `new SiloLiveMedia(options).playFile(itemId)` starts a file session and
