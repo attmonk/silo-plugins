@@ -483,6 +483,81 @@
         }
       },
       "checksums_url": "https://github.com/attmonk/attmonk-plugin-romm/releases/download/v0.9.1/checksums.txt"
+    },
+    {
+      "manifest": {
+        "plugin_id": "silo.attmonk.tailscale",
+        "version": "0.1.0",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "network_access_provider.v1",
+            "id": "tailscale",
+            "display_name": "Tailscale & Headscale",
+            "description": "Private HTTPS access to Silo through Tailscale or a self-hosted Headscale control server.",
+            "network_access_provider": {
+              "provider": "tailscale",
+              "display_name": "Tailscale & Headscale"
+            }
+          },
+          {
+            "type": "auth_provider.v1",
+            "id": "tailscale",
+            "display_name": "Tailscale & Headscale",
+            "description": "Sign in as the owner of the device that reached Silo over the selected private network.",
+            "metadata": {
+              "display_name": "Tailscale"
+            },
+            "auth_modes": [
+              "network"
+            ]
+          }
+        ],
+        "checksum": "71504ee1f2b0877d6a59714fe39d0db52b803f3f7a0d55ec9eaf9ccfc379b54d",
+        "presentation": {
+          "display_name": "Tailscale & Headscale",
+          "summary": "Reach Silo over Tailscale or a self-hosted Headscale network.",
+          "description_markdown": "Connect Silo and its proxies to Tailscale or an existing Headscale control server. Provides private HTTPS access, optional discovery and network identity sign-in through Silo’s native settings.",
+          "setup_markdown": "Choose Tailscale or Headscale, then select browser or auth-key enrollment. Headscale requires its server URL and either a supplied certificate chain and matching key, or a control server that supports automatic node certificates. Save configuration and connect under Network Access.",
+          "homepage_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale",
+          "source_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale",
+          "support_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/issues",
+          "changelog_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases",
+          "publisher_name": "ATTMonk",
+          "publisher_url": "https://github.com/attmonk",
+          "license_spdx": "MIT"
+        }
+      },
+      "repo_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-darwin-arm64",
+          "checksum": "e377b348d580f0aa6750f4e88d31c213d4a047199ab5a3aa989608532b7bcf3d"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-linux-amd64",
+          "checksum": "71504ee1f2b0877d6a59714fe39d0db52b803f3f7a0d55ec9eaf9ccfc379b54d"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-linux-arm64",
+          "checksum": "e2f6b11a641ef51ba883b160a5203ccd3437d62547722c11d83fc7c4a6ca200d"
+        }
+      },
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/checksums.txt"
     }
   ]
 }
