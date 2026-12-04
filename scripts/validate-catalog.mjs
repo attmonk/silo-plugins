@@ -6,6 +6,13 @@ const checksumsPath = new URL("../checksums.txt", import.meta.url);
 
 const catalogDisplayNotes = new Map([
   [
+    "silo.attmonk.tailscale",
+    {
+      displayName: "Tailscale & Headscale",
+      description: "Private HTTPS access to Silo through Tailscale or a self-hosted Headscale control server.",
+    },
+  ],
+  [
     "silo.attmonk.romm",
     {
       displayName: "RomM for Silo",
