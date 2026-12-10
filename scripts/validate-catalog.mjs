@@ -6,6 +6,13 @@ const checksumsPath = new URL("../checksums.txt", import.meta.url);
 
 const catalogDisplayNotes = new Map([
   [
+    "silo.attmonk.season-finale",
+    {
+      displayName: "Season Finale",
+      description: "Checks TVmaze season schedules and sends completed-season notices through Silo.",
+    },
+  ],
+  [
     "silo.attmonk.tailscale",
     {
       displayName: "Tailscale & Headscale",
