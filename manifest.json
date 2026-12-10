@@ -562,7 +562,7 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.season-finale",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -586,18 +586,18 @@
             "description": "Checks TVmaze season schedules and sends completed-season notices through Silo.",
             "scheduled_task": {
               "default_trigger": {
-                "type": "daily",
-                "time_of_day": "09:00"
+                "type": "interval",
+                "interval_ms": 3600000
               }
             }
           }
         ],
-        "checksum": "3522191227cb1beb1a1d95bb90bb915c37cfb50069e579e56d987fb3e714d3f9",
+        "checksum": "409f12399eb6502ff0857a920764ed8128663e34d3d86c4b8986eb9904c9a616",
         "presentation": {
           "display_name": "Season Finale",
           "summary": "Notifies you when a season of a show in your Silo library has finished airing.",
           "description_markdown": "Checks the broadcast schedules of shows visible to a configured Silo profile. A season needs a known episode count, a complete dated episode list, and a matching season end date before an alert is eligible. A scheduling gap alone never counts. Old finales are silently recorded on the first check by default. Alerts describe the broadcast schedule; they do not mean every episode is available in your library.\n\nTV metadata is provided by [TVmaze](https://www.tvmaze.com/) under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). No TVmaze API key is needed. Notifications use Silo’s inbox and the recipient’s configured channels. One account/profile per installation.",
-          "setup_markdown": "1. Create a Silo API key for the account that should receive alerts. Use a key with no scope restrictions, as required by Silo’s incoming-notification API.\n2. Paste it into **Recipient Silo API key**. Leave the profile blank for that account’s primary profile.\n3. Enable Silo notifications for that profile and configure any desired delivery channels in Silo.\n4. Restart Silo so the task is registered. In **Admin → Scheduled Tasks**, run **Season Finale** once to establish a baseline. Future checks default to 09:00 daily; adjust the schedule there if needed.\n5. Reload **Last check** to see results and unmatched shows. Matches require TheTVDB or IMDb metadata; optional TVmaze IDs can cover missing matches. The default delay is 24 hours after the finale has aired.",
+          "setup_markdown": "1. Create a Silo API key for the account that should receive alerts. Use a key with no scope restrictions, as required by Silo’s incoming-notification API.\n2. Paste it into **Recipient Silo API key**. Leave the profile blank for that account’s primary profile.\n3. Enable Silo notifications for that profile and configure any desired delivery channels in Silo.\n4. Restart Silo so the task is registered. In **Admin → Scheduled Tasks**, run **Season Finale** once to establish a baseline. Checks run hourly in resumable batches of up to 2,000 shows or 45 minutes; adjust the schedule there if needed.\n5. Reload **Last check** to see results and unmatched shows. Matches require TheTVDB or IMDb metadata; optional TVmaze IDs can cover missing matches. The default delay is 24 hours after the finale has aired.",
           "homepage_url": "https://github.com/attmonk/attmonk-plugin-season-finale",
           "source_url": "https://github.com/attmonk/attmonk-plugin-season-finale",
           "support_url": "https://github.com/attmonk/attmonk-plugin-season-finale/issues",
@@ -615,19 +615,19 @@
       "repo_url": "https://github.com/attmonk/attmonk-plugin-season-finale",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.0/season-finale-0.1.0-darwin-arm64",
-          "checksum": "feb9dfb01ef3e9dc5e798436a72eeae7e8c4abbc2c4915c482a294f447a61ddc"
+          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.1/season-finale-0.1.1-darwin-arm64",
+          "checksum": "17ba5d55e032f5094f418d8eee302c94b6c89a05b27d75cf72ff85a55d8410b6"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.0/season-finale-0.1.0-linux-amd64",
-          "checksum": "3522191227cb1beb1a1d95bb90bb915c37cfb50069e579e56d987fb3e714d3f9"
+          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.1/season-finale-0.1.1-linux-amd64",
+          "checksum": "409f12399eb6502ff0857a920764ed8128663e34d3d86c4b8986eb9904c9a616"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.0/season-finale-0.1.0-linux-arm64",
-          "checksum": "d26e264f8307f7781215fbf1588acd7e5b0cdf0e9605b904335790842f90126b"
+          "url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.1/season-finale-0.1.1-linux-arm64",
+          "checksum": "5a96bea81290e877802d176951d70fd8d5f7fc43c1b6a477e375a0fc72e5cf93"
         }
       },
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.0/checksums.txt"
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.1.1/checksums.txt"
     }
   ]
 }
