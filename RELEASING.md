@@ -40,7 +40,7 @@ Check the run's summary for the planned version, the notes and the catalog commi
 
 ## Adding a plugin to the catalog
 
-Add the plugin to `catalogDisplayNotes` in `scripts/validate-catalog.mjs` first; the validator rejects unlisted plugins. Its first catalog publish then creates the entry from the plugin's `manifest.json` (without its presentation text). Give the plugin's tag build a final job like the others:
+Add the plugin to `catalogDisplayNotes` in `scripts/validate-catalog.mjs` first; the validator rejects unlisted plugins. Its first catalog publish then creates the entry from the plugin's `manifest.json`; without `sync-manifest` it leaves out the presentation, and the validator then requires the first capability's display name and description to match the note, so a plugin whose first capability is named differently needs `sync-manifest: true`. Give the plugin's tag build a final job like the others:
 
 ```yaml
   catalog:

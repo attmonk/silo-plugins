@@ -29,3 +29,23 @@ test('a newer release still publishes its version and all platform checksums',t=
  assert.equal(entry.manifest.version,'9999.0.0');
  for(const binary of Object.values(entry.binaries)){assert.equal(binary.checksum,'a'.repeat(64));assert.ok(binary.url.includes('/v9999.0.0/'));}
 });
+function addNew(root,extra){
+ const prefix='boxset-collections-1.0.0-';
+ const checksumPath=join(root,'release-checksums.txt'),pluginPath=join(root,'plugin-manifest.json');
+ writeFileSync(checksumPath,['darwin-arm64','linux-amd64','linux-arm64'].map(p=>'b'.repeat(64)+'  '+prefix+p+'\n').join(''));
+ writeFileSync(pluginPath,JSON.stringify({plugin_id:'neilmc78.collections.boxsets',version:'1.0.0',silo_api_version:'v1',
+  supported_platforms:[{os:'linux',arch:'amd64'}],capabilities:[{type:'scheduled_task.v1',id:'sync',display_name:'Sync box set collections',description:'Syncs.'}],
+  presentation:{display_name:'Box Set Collections',publisher_name:'neilmc78',source_url:'https://github.com/attmonk/attmonk-plugin-boxset-collections'}}));
+ return execFileSync(process.execPath,[join(root,'scripts/update-entry.mjs'),'--plugin-id','neilmc78.collections.boxsets','--repo','attmonk-plugin-boxset-collections','--version','1.0.0','--asset-prefix',prefix,'--checksums',checksumPath,'--plugin-manifest',pluginPath,'--replace-old',...extra],{stdio:'pipe'});
+}
+test('a new entry takes its presentation from the plugin manifest with --sync-manifest',t=>{
+ const root=fixture(t);addNew(root,['--sync-manifest']);
+ const entry=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8')).plugins.find(e=>e.manifest.plugin_id==='neilmc78.collections.boxsets');
+ assert.equal(entry.manifest.presentation.display_name,'Box Set Collections');
+ assert.equal(entry.repo_url,'https://github.com/attmonk/attmonk-plugin-boxset-collections');
+ assert.equal(entry.manifest.checksum,'b'.repeat(64));
+});
+test('without --sync-manifest a new entry has no presentation and must match the catalog note',t=>{
+ const root=fixture(t);
+ assert.throws(()=>addNew(root,[]),/first capability display_name must be "Box Set Collections"/);
+});

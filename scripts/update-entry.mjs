@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Update release URLs and checksums. --plugin-manifest bootstraps new entries;
-// --sync-manifest refreshes existing runtime metadata. Display text must satisfy
+// --sync-manifest also copies runtime metadata and presentation, both into a new
+// entry and into an existing one. Display text must satisfy
 // the catalog's own naming policy. --replace-old removes older family checksums.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -59,7 +60,8 @@ if (!entry) {
     binaries: {},
   };
   index.plugins.push(entry);
-} else if (pluginManifest && args["sync-manifest"]) {
+}
+if (pluginManifest && args["sync-manifest"]) {
   for (const key of ["silo_api_version", "supported_platforms", "capabilities", "presentation", "metadata", "category", "stay_running"]) {
     if (pluginManifest[key] === undefined) delete entry.manifest[key];
     else entry.manifest[key] = pluginManifest[key];
