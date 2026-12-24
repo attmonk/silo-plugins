@@ -634,6 +634,80 @@
         }
       },
       "checksums_url": "https://github.com/attmonk/attmonk-plugin-season-finale/releases/download/v0.2.0/checksums.txt"
+    },
+    {
+      "manifest": {
+        "plugin_id": "neilmc78.collections.boxsets",
+        "version": "1.3.0",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "scheduled_task.v1",
+            "id": "sync",
+            "display_name": "Sync box set collections",
+            "description": "Brings every movie library's box set collections in line with its box sets, and every series library's franchises in line with TheTVDB when a TheTVDB key is set.",
+            "metadata": {
+              "description": "Brings every movie library's box set collections in line with its box sets, and every series library's franchises in line with TheTVDB when a TheTVDB key is set.",
+              "display_name": "Sync box set collections"
+            }
+          },
+          {
+            "type": "event_consumer.v1",
+            "id": "library-changes",
+            "display_name": "Library changes",
+            "description": "Updates box set collections shortly after a library scan or a metadata refresh.",
+            "subscriptions": [
+              "scan_complete",
+              "metadata_updated"
+            ]
+          }
+        ],
+        "category": "Collections",
+        "presentation": {
+          "display_name": "Box Set Collections",
+          "summary": "Shows every movie box set, and TV franchises from TheTVDB, as collections kept in step with your library.",
+          "description_markdown": "Silo already groups franchise movies into box sets, with the collection's poster, backdrop and overview, but shows them only on a movie's page and in search. This plugin gives each box set a matching collection in a **Box Sets** group under the library's Collections, so franchises appear wherever collections do: the Collections tab, collection rows on Home, and Jellyfin apps.\n\n- **No extra TMDB requests.** It reads only the box set data Silo already stores.\n- **Stays in step.** After a library scan or a metadata refresh, and on its schedule, it adds and removes movies, and removes a collection once its box set no longer forms (too few movies, or box sets turned off for the library).\n- **Your changes stay.** Visibility, featuring, placement and any poster or backdrop you upload are left alone. The plugin owns each collection's title, description and movies, and keeps the box set's artwork up to date until you replace it.\n\nThe collections follow what the API key's primary profile can see, so use an account whose primary profile has no rating or library limits.\n\n**TV franchises (optional).** With your own free TheTVDB API key, each series library also gets a **Franchises** group: one collection per official TheTVDB list that holds at least two of the library's series (for example Yellowstone), with the shows in list order. Collections hold series only. Each franchise collection's description credits TheTVDB.com and links to the list's page.\n\nSeries franchise data is provided by [TheTVDB.com](https://thetvdb.com). Please consider adding missing information or subscribing.",
+          "setup_markdown": "1. In **Admin → API Keys**, create a key with no scopes for the server Owner account (or another administrator); Silo has no narrower scope for collections. The account's primary profile must have no rating or library limits, because the collections show what it can see. Profile PINs don't matter: API keys skip them.\n2. Paste the key under this plugin's **Settings → Silo connection**.\n3. For movie box sets: leave **Movie box sets** on, and turn on **Box sets** in each movie library's settings (Metadata), if it isn't on already.\n4. For TV franchises: get your own free API key from [TheTVDB.com](https://thetvdb.com/api-information) (choose the free tier for projects under $50k a year; name the project after your server, for example \"Silo Box Set Collections on my home server\"). Leave **TV Franchises via theTVDB.com** on and paste the key in **TheTVDB options**. Each server uses its own key; the plugin ships none.\n5. Restart Silo (restart its container or service): Silo lists a plugin's scheduled tasks only at startup, and the restart runs the first sync. A first sync on a large library takes a few minutes.\n6. In **Admin → Scheduled Tasks**, give **Sync box set collections (neilmc78.collections.boxsets)** a daily schedule. It is not Silo's own \"Sync Movie Box Sets\". After that it also runs by itself shortly after library scans and metadata refreshes. The **Last sync** box on this page shows what each sync did.",
+          "homepage_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections",
+          "source_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections",
+          "support_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/issues",
+          "changelog_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/releases",
+          "publisher_name": "neilmc78",
+          "publisher_url": "https://github.com/neilmc78",
+          "license_spdx": "AGPL-3.0-or-later"
+        },
+        "checksum": "71976122acd24749ee5150ff5515c8c09b713715fa3b35c3ee821a16982fedbc"
+      },
+      "repo_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/releases/download/v1.3.0/boxset-collections-1.3.0-darwin-arm64",
+          "checksum": "58b257470abaeb794cd0f2fa27a4a728cffb39b9b2444793b2e9fb87e6b2c857"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/releases/download/v1.3.0/boxset-collections-1.3.0-linux-amd64",
+          "checksum": "71976122acd24749ee5150ff5515c8c09b713715fa3b35c3ee821a16982fedbc"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/releases/download/v1.3.0/boxset-collections-1.3.0-linux-arm64",
+          "checksum": "c902b2ffe2a85f086887c37778018d977ac2122304000b806ea678e496f51974"
+        }
+      },
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-boxset-collections/releases/download/v1.3.0/checksums.txt"
     }
   ]
 }
