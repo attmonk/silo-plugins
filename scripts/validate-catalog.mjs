@@ -61,6 +61,13 @@ const catalogDisplayNotes = new Map([
       description: "Xtream Codes-first Live TV app with guide, VOD, series, provider Catch-up, and multiview.",
     },
   ],
+  [
+    "neilmc78.collections.boxsets",
+    {
+      displayName: "Box Set Collections",
+      description: "Shows every movie box set, and TV franchises from TheTVDB, as collections kept in step with your library.",
+    },
+  ],
 ]);
 
 const index = JSON.parse(readFileSync(manifestPath, "utf8"));
