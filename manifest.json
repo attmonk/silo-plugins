@@ -487,7 +487,7 @@
     {
       "manifest": {
         "plugin_id": "silo.attmonk.tailscale",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -527,7 +527,7 @@
             ]
           }
         ],
-        "checksum": "71504ee1f2b0877d6a59714fe39d0db52b803f3f7a0d55ec9eaf9ccfc379b54d",
+        "checksum": "e321c1ca988c1371a640c7c8b108955f801fafab9f869f2f5f344ecb5d4ae083",
         "presentation": {
           "display_name": "Tailscale & Headscale",
           "summary": "Reach Silo over Tailscale or a self-hosted Headscale network.",
@@ -545,19 +545,19 @@
       "repo_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-darwin-arm64",
-          "checksum": "e377b348d580f0aa6750f4e88d31c213d4a047199ab5a3aa989608532b7bcf3d"
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.1/tailscale-0.1.1-darwin-arm64",
+          "checksum": "143196e06ca1c530146f86910d4bb0d9ae4dfdbddd7ed92aca77ee42a4b0c8ed"
         },
         "linux/amd64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-linux-amd64",
-          "checksum": "71504ee1f2b0877d6a59714fe39d0db52b803f3f7a0d55ec9eaf9ccfc379b54d"
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.1/tailscale-0.1.1-linux-amd64",
+          "checksum": "e321c1ca988c1371a640c7c8b108955f801fafab9f869f2f5f344ecb5d4ae083"
         },
         "linux/arm64": {
-          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/tailscale-0.1.0-linux-arm64",
-          "checksum": "e2f6b11a641ef51ba883b160a5203ccd3437d62547722c11d83fc7c4a6ca200d"
+          "url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.1/tailscale-0.1.1-linux-arm64",
+          "checksum": "00f8a343a973a7e400ae3f2f5daaa901638140cf3ae70ddf18b7930b3cac4aef"
         }
       },
-      "checksums_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.0/checksums.txt"
+      "checksums_url": "https://github.com/attmonk/attmonk-plugin-network-access-tailscale/releases/download/v0.1.1/checksums.txt"
     },
     {
       "manifest": {
